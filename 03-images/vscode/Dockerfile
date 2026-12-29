@@ -45,8 +45,8 @@ RUN userdel coder \
  && rm -rf /home/coder
 
 # The upstream WORKDIR is /home/coder. The runtime recreates a missing
-# working directory at container start - after the file share is mounted on /home - so
-# leaving it would plant a root-owned /home/coder in the shared home
+# working directory at container start - after the file share is mounted on
+# /home - so leaving it would plant a root-owned /home/coder in the shared home
 # directories. The entrypoint cds to the user's home itself.
 WORKDIR /
 

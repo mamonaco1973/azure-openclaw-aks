@@ -15,7 +15,7 @@ What the lab demonstrates:
 
 1. **One private agent per person** – Each session is its own pod with its own CPU and memory, and no session can connect to another.
 2. **The agent has the user's permissions, and no more** – It runs as the user's AD `uidNumber` and groups. Other people's home folders are closed to it. There is no `sudo`.
-3. **No Azure credentials in a session** – Sessions reach the models through one shared LiteLLM pod, the only pod that can call Azure OpenAI. It signs in with an Azure identity that can do nothing else. There is no API key to leak, because keys are switched off.
+3. **No Azure credentials in a session** – Sessions reach the models through one shared LiteLLM pod, the only pod that can call Azure OpenAI. It signs in with an Azure identity that can do nothing else. The Azure OpenAI keys are switched off. Sessions share one LiteLLM key, which only works inside the cluster.
 4. **Sessions are disposable, work is not** – Files, chats and settings return when the user signs in again.
 5. **Pay for sessions, not servers** – AKS adds servers when sessions need them and removes them when they are gone.
 

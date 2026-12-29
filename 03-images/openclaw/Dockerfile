@@ -42,8 +42,8 @@ RUN pip3 install --no-cache-dir --break-system-packages \
 # number, which no AD user can have (uidNumber starts at 10001).
 RUN userdel node && ln -sf /app/openclaw.mjs /usr/local/bin/openclaw
 
-# The runtime recreates a missing working directory at start, after the file share is
-# mounted on /home, so it must not be under /home.
+# The runtime recreates a missing working directory at start, after the file
+# share is mounted on /home, so it must not be under /home.
 WORKDIR /
 
 COPY openclaw/session-entrypoint.sh /usr/local/bin/session-entrypoint.sh

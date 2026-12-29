@@ -6,7 +6,8 @@
 #   - Sourced, as root, by each app's session-entrypoint.sh. Resolves the
 #     signed-in user's POSIX identity from Active Directory, loads every AD
 #     user and group into the container's passwd/group files (so file owners
-#     on the file share show as names), and makes sure the user's home exists on the file share.
+#     on the file share show as names), and makes sure the user's home
+#     exists on the file share.
 #   - The app entrypoint then starts its own server as that user.
 #
 # Inputs (environment):
@@ -86,7 +87,8 @@ log "resolved $USERNAME uid=$USER_UID gid=$USER_GID"
 # Load every AD user and group into /etc/passwd and /etc/group
 # ------------------------------------------------------------------------------
 # Not just this user: with the whole directory present, every uidNumber and
-# gidNumber on the file share resolves to a name (ls -l /home shows edavis, not 10002).
+# gidNumber on the file share resolves to a name (ls -l /home shows edavis,
+# not 10002).
 # A snapshot taken now - see directory-sync.py for the rules.
 python3 -I "$SESSION_LIB/directory-sync.py" "$PWFILE" \
   || die "loading users and groups from AD failed"

@@ -2,7 +2,7 @@
 # litellm.tf - the shared model proxy
 # ------------------------------------------------------------------------------
 # The only pod that can call Azure OpenAI. It signs in with its own Azure
-# identity, which allows nothing else, so there is no API key anywhere.
+# identity, which allows nothing else, so there is no Azure API key.
 # Sessions reach it by name with a key that is worth nothing outside this
 # cluster.
 # ==============================================================================

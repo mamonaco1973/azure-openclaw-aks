@@ -11,9 +11,10 @@
 #   - The bind password never reaches code-server: session-identity.sh
 #     deletes it, and the final exec runs with a fresh environment.
 #   - code-server state is split. Settings, keybindings, snippets and
-#     extensions live on the file share so they follow the user between sessions. The
-#     SQLite stores (globalStorage, workspaceStorage) are symlinked onto the
-#     pod's local disk - SQLite over NFS is the classic corruption case -
+#     extensions live on the file share so they follow the user between
+#     sessions. The SQLite stores (globalStorage, workspaceStorage) are
+#     symlinked onto the pod's local disk - SQLite over NFS is the classic
+#     corruption case -
 #     so editor layout and recent-files history reset with each session.
 # ==============================================================================
 
@@ -28,7 +29,8 @@ source /usr/local/lib/session/session-identity.sh
 DATA_DIR="$HOME_DIR/.local/share/code-server"
 LOCAL_STATE="/var/lib/vscode/$USERNAME"
 
-# Created as the user so ownership on the file share is right without a chown pass.
+# Created as the user so ownership on the file share is right without a chown
+# pass.
 run_as_user mkdir -p "$DATA_DIR/User" "$DATA_DIR/extensions"
 
 mkdir -p "$LOCAL_STATE/globalStorage" "$LOCAL_STATE/workspaceStorage"

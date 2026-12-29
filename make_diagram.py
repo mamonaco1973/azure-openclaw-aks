@@ -110,10 +110,10 @@ def gutter_x(c):
 # Layout
 # ------------------------------------------------------------------------------
 # The request path runs down the middle: browser -> gateway -> ShinyProxy -> the
-# user's session pod -> file share. Everything about the model is on the left of the
-# session (LiteLLM, then OpenAI), because that hop is the point of the lab:
-# LiteLLM is the only pod that can call Azure OpenAI. The services AKS leans on
-# stack down the right.
+# user's session pod -> file share. Everything about the model is on the left
+# of the session (LiteLLM, then OpenAI), because that hop is the point of the
+# lab: LiteLLM is the only pod that can call Azure OpenAI. The services AKS
+# leans on stack down the right.
 #
 # id: (x, y, colour key, icon, title, subtitle)
 NODES.update({

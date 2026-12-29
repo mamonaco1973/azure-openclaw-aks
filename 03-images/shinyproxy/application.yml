@@ -15,8 +15,8 @@
 # ==============================================================================
 
 server:
-  # The Application Gateway terminates TLS. Without this, ShinyProxy builds its redirects
-  # (e.g. to /login) as http:// and the browser bounces off port 80.
+  # The Application Gateway terminates TLS. Without this, ShinyProxy builds its
+  # redirects (e.g. to /login) as http:// and the browser bounces off port 80.
   forward-headers-strategy: native
   servlet:
     session:
@@ -96,7 +96,8 @@ proxy:
   # Requests equal limits, so every session gets guaranteed CPU and memory.
   #
   # The pod patches, shared by every spec:
-  #   - mount the file share claim at /home (its home/ directory) and /nfs (its root);
+  #   - mount the file share claim at /home (its home/ directory) and /nfs (its
+  #     root);
   #     ShinyProxy's own container-volumes would be hostPath volumes
   #   - tolerate the sessions node pool's taint
   #   - keep the namespace's service account token out of the pod, so the
