@@ -61,7 +61,7 @@ cd azure-openclaw-aks
 
 ### Time and Cost
 
-A full build takes about 35 minutes, including validation.
+A full build takes about 25 minutes, including validation, and `destroy.sh` about 17. Azure needs a long time to add and remove the Application Gateway.
 
 The lab costs about **$0.65 an hour** with nobody signed in, at Central US prices from December 2026:
 
