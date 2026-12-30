@@ -15,6 +15,18 @@ NS="openclaw"
 source ./azure-config.sh
 azure_export_tf_vars
 
+# Azure sometimes accepts a request and never answers. Left alone, az waits
+# five minutes and then fails, so cut it short and ask again.
+az_retry() {
+  local try
+  for try in 1 2 3 4 5; do
+    timeout 60 az "$@" && return 0
+    echo "NOTE: Azure did not answer (try ${try} of 5)." >&2
+    sleep 5
+  done
+  return 1
+}
+
 # Names with a random part, noted while the state still has them.
 suffix=$(terraform -chdir=01-directory output -raw suffix 2> /dev/null) \
   || suffix=""
@@ -26,13 +38,15 @@ dc_rg=$(terraform -chdir=01-directory output -raw dc_resource_group \
 # While a pod mounts the file share, Kubernetes won't delete the claim and
 # Terraform waits on it forever. So ShinyProxy goes first, then its sessions.
 # ==============================================================================
-if az aks show -g "${RG}" -n "${CLUSTER}" > /dev/null 2>&1; then
+# A list, not a lookup: a failed lookup would pass for "no cluster".
+found=$(az_retry aks list --query "[?name=='${CLUSTER}'].name" -o tsv)
+if [[ -n "${found}" ]]; then
   echo "NOTE: Stopping ShinyProxy and removing session pods..."
   KUBECONFIG=$(mktemp)
   export KUBECONFIG
   trap 'rm -f "${KUBECONFIG}"' EXIT
-  az aks get-credentials -g "${RG}" -n "${CLUSTER}" --overwrite-existing \
-    > /dev/null
+  az_retry aks get-credentials -g "${RG}" -n "${CLUSTER}" \
+    --overwrite-existing > /dev/null
   kubectl -n "${NS}" delete deployment shinyproxy \
     --ignore-not-found --wait=true --timeout=180s
   kubectl -n "${NS}" delete pod -l openanalytics.eu/sp-proxied-app=true \
